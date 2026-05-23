@@ -2,6 +2,7 @@ package com.ruchir.auth_api.controllers;
 
 import com.ruchir.auth_api.dtos.LoginUserDto;
 import com.ruchir.auth_api.dtos.RegisterUserDto;
+import com.ruchir.auth_api.dtos.UserDto;
 import com.ruchir.auth_api.entities.User;
 import com.ruchir.auth_api.responses.LoginResponse;
 import com.ruchir.auth_api.services.AuthenticationService;
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping("/auth")
+@RequestMapping("/api/v1/auth")
 @RestController
 public class AuthenticationController {
     private final JwtService jwtService;
@@ -25,9 +26,14 @@ public class AuthenticationController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<User> register(@RequestBody RegisterUserDto registerUserDto) {
+    public ResponseEntity<UserDto> register(@RequestBody RegisterUserDto registerUserDto) {
         User registeredUser = authenticationService.signup(registerUserDto);
-        return ResponseEntity.ok(registeredUser);
+        UserDto userDto =
+                new UserDto()
+                        .setId(registeredUser.getId())
+                        .setFullName(registeredUser.getFullName())
+                        .setEmail(registeredUser.getEmail());
+        return ResponseEntity.ok(userDto);
     }
 
     @PostMapping("/login")
