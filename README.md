@@ -30,6 +30,18 @@ The project follows a clean, layered architecture:
 *   `entities/`: JPA database models.
 *   `dtos/`: Data Transfer Objects for secure request/response handling.
 
+## 🧩 Core Components
+
+### Configuration (`configs/`)
+*   **`ApplicationConfiguration`**: Sets up core beans like `BCryptPasswordEncoder`, `UserDetailsService`, and the `AuthenticationManager`.
+*   **`SecurityConfiguration`**: Defines the security filter chain, path permissions (public vs. private), and stateless session policy.
+*   **`JwtAuthenticationFilter`**: A custom filter that intercepts every request to validate JWTs in the `Authorization` header.
+
+### Services (`services/`)
+*   **`AuthenticationService`**: Contains logic for user registration (signup) and verifying credentials (login).
+*   **`JwtService`**: Handles the lifecycle of JSON Web Tokens, including generation, parsing, and expiration validation.
+*   **`UserService`**: Simple service for retrieving user data from the database via the repository layer.
+
 ## 🚦 Getting Started
 
 ### Prerequisites
